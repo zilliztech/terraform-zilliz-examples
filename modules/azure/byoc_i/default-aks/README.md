@@ -261,3 +261,28 @@ Requires Terraform >= 1.3, AzureRM >= 4.0 and < 5.0. Offline tests use Terraform
 or when `enable_cmk_sse` is false, even if a custom key is supplied. It never
 exports key material. See the deployment guide for the creation-only persistence
 semantics and lack of automatic backfill or synchronization.
+
+### Search node initialization
+
+AKS manages the search node pool's VMSS bootstrap data. Do not replace its
+`osProfile.customData`: new nodes can boot without completing AKS initialization
+and repeatedly fail to register. The Azure paas-deploy bootstrap installs
+cloud-daemon, which initializes local NVMe RAID0/XFS and migrates
+`/var/lib/kubelet` after the node joins Kubernetes. Keep the search pool's
+`node-role/diskANN=true` label and use a cloud-daemon image containing Azure NVMe
+migration support. The daemon's admission checks and migration status must pass
+before the node is available for business workloads.
+
+Deploy this module together with the paas-deploy Azure change that removes the
+legacy `search-restart` job. No VMSS scale-to-zero operation is needed for disk
+initialization. The old script used `fs.aio-max-nr=10485760`, above the AKS API maximum.
+Use the supported maximum `6553500` through
+AKS `linux_os_config.sysctl_config`. The deprecated `search_userdata_patch_output` is now null.
+
+For existing pools, removing the Terraform action does not restore customData
+already written to the VMSS. Applying this change alone is insufficient to repair
+those pools. Use an AKS-managed node-pool replacement/recreation procedure that
+preserves the intended pool configuration and Terraform ownership, after checking
+workloads and local data. Verify node registration and cloud-daemon migration
+before moving workloads. Do not set customData to an empty value or copy bootstrap
+credentials from another pool.

@@ -54,6 +54,13 @@ resource "azurerm_kubernetes_cluster_node_pool" "search" {
   # Labels matching AWS EKS search group pattern
   node_labels = local.search_node_labels
 
+  # Use the maximum AIO limit accepted by the AKS node pool API.
+  linux_os_config {
+    sysctl_config {
+      fs_aio_max_nr = 6553500
+    }
+  }
+
   temporary_name_for_rotation = "search"
 
   upgrade_settings {
@@ -136,21 +143,3 @@ resource "azurerm_kubernetes_cluster_node_pool" "fundamental" {
   tags = local.common_tags
 }
 
-# Search VMSS userdata patch (only for search node pool)
-resource "azapi_resource_action" "search_userdata_patch" {
-  type        = "Microsoft.Compute/virtualMachineScaleSets@2025-04-01"
-  resource_id = data.azurerm_resources.search_vmss.resources[0].id
-  method      = "PATCH"
-
-  body = {
-    properties = {
-      virtualMachineProfile = {
-        osProfile = {
-          customData = local.custom_data
-        }
-      }
-    }
-  }
-
-  depends_on = [data.azurerm_resources.search_vmss]
-}

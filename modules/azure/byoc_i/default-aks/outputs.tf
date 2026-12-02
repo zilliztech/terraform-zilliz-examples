@@ -149,8 +149,8 @@ output "run_command_output" {
 }
 
 output "search_userdata_patch_output" {
-  description = "Output of the search userdata patch"
-  value       = azapi_resource_action.search_userdata_patch
+  description = "Deprecated: search bootstrap is managed by AKS; NVMe initialization is handled by cloud-daemon."
+  value       = null
   sensitive   = true
 }
 output "disk_encryption_set_id" {

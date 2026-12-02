@@ -24,12 +24,6 @@ mock_provider "azurerm" {
   mock_resource "azurerm_disk_encryption_set" {
     defaults = { id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.Compute/diskEncryptionSets/test-aks-sse" }
   }
-  mock_data "azurerm_resources" {
-    defaults = {
-      resources = [{ id = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/test/providers/Microsoft.Compute/virtualMachineScaleSets/search", name = "search", resource_group_name = "test", type = "Microsoft.Compute/virtualMachineScaleSets", location = "southeastasia", tags = {} }]
-    }
-  }
-
   mock_data "azurerm_location" {
     defaults = { location = "southeastasia" }
   }
@@ -186,4 +180,21 @@ run "invalid_version" {
     }
   }
   expect_failures = [var.customer_managed_key]
+}
+
+run "search_native_bootstrap" {
+  command = plan
+
+  assert {
+    condition     = azurerm_kubernetes_cluster_node_pool.search.node_labels["node-role/diskANN"] == "true"
+    error_message = "Search nodes must remain eligible for cloud-daemon NVMe initialization."
+  }
+  assert {
+    condition     = azurerm_kubernetes_cluster_node_pool.search.linux_os_config[0].sysctl_config[0].fs_aio_max_nr == 6553500
+    error_message = "Configure the supported search AIO limit through AKS node configuration."
+  }
+  assert {
+    condition     = output.search_userdata_patch_output == null
+    error_message = "Search bootstrap must no longer expose a VMSS userdata patch."
+  }
 }

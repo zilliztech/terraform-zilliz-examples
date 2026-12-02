@@ -2,20 +2,6 @@
 # Always render template, use default empty values if agent_template_vars is not provided
 locals {
 
-  custom_data = base64encode(<<-EOF
-#!/bin/bash
-mdadm -Cv /dev/md0 -l0 -n2 /dev/nvme0n1 /dev/nvme1n1
-mdadm -Ds > /etc/mdadm/mdadm.conf 
-update-initramfs -u
-
-mkfs.xfs /dev/md0
-mkdir -p /var/lib/kubelet
-echo '/dev/md0 /var/lib/kubelet xfs defaults 0 0' >> /etc/fstab
-mount -a
-echo 10485760 > /proc/sys/fs/aio-max-nr
-EOF
-  )
-
   agent_config = {
     repository = "${local.azure_agent_config.acr_name}.azurecr.io/${local.azure_agent_config.acr_prefix}"
     tag        = local.agent_tag
@@ -35,15 +21,6 @@ EOF
     "${path.module}/agent-charts/cloud_agent.tpl",
     local.agent_config
   )
-}
-
-data "azurerm_resources" "search_vmss" {
-  resource_group_name = azurerm_kubernetes_cluster.main.node_resource_group
-  type                = "Microsoft.Compute/virtualMachineScaleSets"
-  required_tags = {
-    "search-vmss-id" = local.search_vmss_tag_value
-  }
-  depends_on = [azurerm_kubernetes_cluster_node_pool.search]
 }
 
 # Pre-generated zip file containing helm chart (excluding .tpl and agent.yaml)

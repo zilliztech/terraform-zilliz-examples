@@ -142,4 +142,3 @@ resource "azurerm_kubernetes_cluster_node_pool" "fundamental" {
 
   tags = local.common_tags
 }
-

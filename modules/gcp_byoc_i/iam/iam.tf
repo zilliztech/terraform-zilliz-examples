@@ -123,6 +123,7 @@ resource "google_project_iam_custom_role" "booter_kubernetes_bootstrap" {
     "container.namespaces.getStatus",
     "container.namespaces.list",
     "container.namespaces.update",
+    "container.nodes.list",
     "container.pods.get",
     "container.pods.getLogs",
     "container.pods.getStatus",

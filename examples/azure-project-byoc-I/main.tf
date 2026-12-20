@@ -159,7 +159,7 @@ module "zilliz_private_endpoint" {
   subnet_id                  = local.private_endpoint_config.subnet_id
   vnet_id                    = local.private_endpoint_config.vnet_id
   env                        = local.normalized_env
-  privatelink_resource_alias = local.privatelink_resource_alias
+  privatelink_resource_alias = data.zillizcloud_byoc_vpc_endpoint_service.this[count.index].endpoint_service
 
   custom_tags = local.private_endpoint_config.tags
 

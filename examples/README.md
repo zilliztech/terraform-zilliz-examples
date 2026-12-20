@@ -76,7 +76,7 @@ Uses your existing AWS resources:
 - Minimal resource creation
 - Integration with existing VPC
 - Manual External ID configuration
-- Optional PrivateLink support
+- Optional PrivateLink support with a caller-supplied `endpoint_service_name`
 
 **Documentation**: [README](./aws-project-byoc-manual/README.md)
 
@@ -92,7 +92,7 @@ Deploys Zilliz BYOC-I on Google Cloud Platform:
 - Private GKE cluster and node pools from BYOC-I quota settings
 - Maintenance, storage, node, and booter service accounts
 - VM booter for private-cluster cloud-agent installation with configurable failure self-delete TTL
-- Optional Private Service Connect endpoint with environment-based default service attachment
+- Optional Private Service Connect endpoint with regional service discovery through the Zilliz Cloud API
 - Per-dataplane Resource Manager tags for scoped booter self-delete permissions
 - Workload Identity for infra-agent access through the management service account
 
@@ -119,7 +119,7 @@ Deploys Zilliz BYOC on Google Cloud Platform:
 - GCS bucket creation
 - GKE cluster configuration
 - Service account management
-- Private Service Connect support
+- Private Service Connect with a caller-supplied `gcp_psc_service_attachment_id`
 - Customizable resource names
 
 **Documentation**: [README](./gcp-project-byoc-manual/README.md)

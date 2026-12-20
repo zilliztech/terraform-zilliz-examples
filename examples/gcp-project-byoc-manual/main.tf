@@ -53,14 +53,15 @@ module "gcs" {
 }
 
 module "private_link" {
-  count               = var.enable_private_link ? 1 : 0
-  source              = "../../modules/gcp/private-link"
-  depends_on          = [module.vpc]
-  gcp_project_id      = var.gcp_project_id
-  gcp_region          = var.gcp_region
-  gcp_vpc_name        = module.vpc.gcp_vpc_name
-  service_subnet_name = module.vpc.primary_subnet_name
-  prefix_name         = local.prefix_name
+  count                 = var.enable_private_link ? 1 : 0
+  source                = "../../modules/gcp/private-link"
+  depends_on            = [module.vpc]
+  gcp_project_id        = var.gcp_project_id
+  gcp_region            = var.gcp_region
+  gcp_vpc_name          = module.vpc.gcp_vpc_name
+  service_subnet_name   = module.vpc.primary_subnet_name
+  service_attachment_id = var.gcp_psc_service_attachment_id
+  prefix_name           = local.prefix_name
 }
 
 # # IAM Module

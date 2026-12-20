@@ -35,3 +35,11 @@ variable "enable_private_link" {
   type        = bool
   default     = false
 }
+
+variable "endpoint_service_name" {
+  description = "Full AWS VPC endpoint service name for the deployment region. Required when enable_private_link is true."
+  type        = string
+  default     = ""
+  nullable    = false
+  sensitive   = true
+}

@@ -1,11 +1,4 @@
 zillizAccount: 965570967084
-vpce_service_ids:
-  us-east-1: vpce-svc-0fba0381a771dbf58
-  us-west-2: vpce-svc-0654fb016640c364a
-  eu-west-1: vpce-svc-0a1c8f7a8830b16b9
-  eu-central-1: vpce-svc-0d5ce1ec4decbc7df
-  ap-east-1: vpce-svc-097cd6a5dcf5edcce
-  ap-southeast-7: vpce-svc-0db79132eee2bd865
 private_zone_name: byoc.zillizcloud.com
 agent_config: 
   server_host: zilliz-byoc-us.byoc.zillizcloud.com
@@ -20,8 +13,6 @@ eks_cluster_oidc_issuer_thumbprint:
 
 Azure:
   private_zone_domain_suffix: byoc.zillizcloud.com
-  zilliz_byoc_privatelink_resource_alias: 
-    southeastasia: zilliz-byoc-az-southeastasia.5f6659f1-d834-4668-80b1-162787693908.southeastasia.azure.privatelinkservice
   agent_config:
     southeastasia:
       acr_name: zillizsoutheastasia-cgfbbjgsd6h7abf6
@@ -32,5 +23,3 @@ GCP:
     repository: gcr.io/zilliz-byoc-prod/cloud-agent
   booter_config:
     repository: gcr.io/zilliz-byoc-prod/gcp-byoc-i-booter
-  private_service_connect:
-    service_attachment_ids: {}

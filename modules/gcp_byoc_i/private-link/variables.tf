@@ -29,9 +29,14 @@ variable "subnet_self_link" {
 }
 
 variable "service_attachment_id" {
-  description = "Optional Zilliz BYOC PSC service attachment ID. Defaults to modules/conf.yaml for supported regions."
+  description = "Full Zilliz Cloud PSC service attachment ID for this region."
   type        = string
-  default     = ""
+  nullable    = false
+
+  validation {
+    condition     = trimspace(var.service_attachment_id) != ""
+    error_message = "Provide a non-empty service_attachment_id. Check the regional endpoint service or set gcp_psc_service_attachment_id in the BYOC-I example."
+  }
 }
 
 variable "enable_private_dns" {

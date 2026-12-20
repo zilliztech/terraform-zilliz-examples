@@ -20,7 +20,7 @@ This example provisions a GCP BYOC-I dataplane with customer-managed infrastruct
 - Zilliz Cloud provider version that includes `zillizcloud_byoc_i_project.gcp`
 - A GCP project with the APIs needed for Artifact Registry, Compute Engine, Cloud DNS, GKE, IAM, Service Usage, and Cloud Storage
 - By default, the Terraform runner needs `roles/resourcemanager.tagAdmin` and `roles/resourcemanager.tagUser` to create and bind Resource Manager tags
-- For Private Service Connect, `gcp_psc_service_attachment_id` is optional. Terraform first checks the selected environment configuration and then queries the Zilliz Cloud endpoint-service API when that configuration has no entry for the region.
+- When Private Service Connect is enabled, Terraform retrieves the regional service attachment ID from Zilliz Cloud unless you supply `gcp_psc_service_attachment_id`.
 
 ## Usage
 
@@ -271,7 +271,7 @@ If multiple GCP BYOC-I VPCs need VPC Peering, configure non-overlapping `vpc_cid
 
 The example outputs `primary_subnet_cidr`, `pod_subnet_cidr`, `service_subnet_cidr`, `lb_subnet_cidr`, and `master_ipv4_cidr_block` to make VPC Peering overlap checks and firewall source range setup explicit.
 
-The PSC service attachment ID can be overridden with `gcp_psc_service_attachment_id`. Resolution order is: explicit variable, `GCP.private_service_connect.service_attachment_ids[region]` in the selected environment configuration, then the Zilliz Cloud endpoint-service API using `cloud_id = "gcp"` and the GCP region.
+When both `enable_private_link` and the project's PrivateLink setting are enabled, Terraform queries the Zilliz Cloud endpoint-service API using `cloud_id = "gcp"` and the GCP region. To skip the lookup and supply your own service attachment ID, set the `TF_VAR_gcp_psc_service_attachment_id` environment variable. Do not commit the ID to source control. Terraform skips the lookup when Private Service Connect is disabled.
 
 The example grants the storage service account to the fixed BYOC-I Kubernetes service accounts used by Loki and Milvus bootstrap through GKE Workload Identity. It also grants storage Workload Identity access to the target GKE cluster because instance namespaces and service accounts are created at runtime.
 

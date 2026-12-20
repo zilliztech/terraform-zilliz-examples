@@ -246,9 +246,10 @@ variable "enable_private_link" {
 }
 
 variable "gcp_psc_service_attachment_id" {
-  description = "Optional PSC service attachment ID. Defaults by environment and region when unset."
+  description = "Optional PSC service attachment ID. When omitted, Terraform queries the Zilliz Cloud endpoint-service API for the GCP region."
   type        = string
   default     = ""
+  nullable    = false
 }
 
 variable "enable_private_dns" {

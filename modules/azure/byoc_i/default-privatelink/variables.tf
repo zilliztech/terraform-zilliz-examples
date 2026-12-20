@@ -30,9 +30,14 @@ variable "env" {
 }
 
 variable "privatelink_resource_alias" {
-  description = "Optional Zilliz BYOC Private Link Service alias. Defaults to the environment configuration for supported regions."
+  description = "Zilliz Cloud Private Link Service alias for this Azure region"
   type        = string
-  default     = ""
+  nullable    = false
+
+  validation {
+    condition     = trimspace(var.privatelink_resource_alias) != ""
+    error_message = "privatelink_resource_alias must not be empty."
+  }
 }
 
 variable "custom_tags" {

@@ -12,6 +12,20 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check for hardcoded endpoint services
+        run: |
+          # Report file names only so that CI logs do not repeat service addresses.
+          if git grep -IlEi \
+            -e 'vpce-svc-[0-9a-f]{8,}' \
+            -e '[a-z0-9-]+\.[a-z0-9-]+\.azure\.privatelinkservice' \
+            -e 'projects/[a-z0-9-]+/regions/[^/[:space:]]+/serviceAttachments/[a-z0-9-]+' \
+            -- examples modules; then
+            echo 'Use regional endpoint discovery or pass the service as an input.'
+            exit 1
+          else
+            test "$?" -eq 1
+          fi
+
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:

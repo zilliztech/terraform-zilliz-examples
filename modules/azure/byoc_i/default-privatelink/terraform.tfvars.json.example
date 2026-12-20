@@ -4,6 +4,7 @@
   "resource_group_name": "xxxxx",
   "subnet_id": "xxxxx",
   "vnet_id": "xxxxx",
+  "privatelink_resource_alias": "<private-link-service-alias>",
   "custom_tags": {
     "Environment": "Production"
   }

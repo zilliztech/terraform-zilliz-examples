@@ -61,6 +61,7 @@ This example uses the following Terraform modules:
 | Variable | Description | Type | Default |
 |----------|-------------|------|---------|
 | `enable_private_link` | Enable VPC PrivateLink | `bool` | `false` |
+| `endpoint_service_name` | Full AWS endpoint service name, required when [PrivateLink](#privatelink-support) is enabled | `string` | `""` |
 
 ## Deployment Steps
 
@@ -224,15 +225,9 @@ Example: `zilliz-byoc-my-project-cross-account-role`
 
 ## PrivateLink Support
 
-To enable VPC PrivateLink, set `enable_private_link = true`:
+Set `enable_private_link = true` to create a VPC endpoint. This manual example does not require Zilliz Cloud credentials in Terraform. Obtain the full service name from your administrator or call the Zilliz Cloud control API with `GET /v2/byoc/vpc-endpoint-service?cloudId=aws&region=<region>` for your AWS region.
 
-```json
-{
-  "enable_private_link": true
-}
-```
-
-This creates a VPC endpoint for secure, private connectivity to Zilliz Cloud services.
+Pass the returned `data.endpointService` through the `TF_VAR_endpoint_service_name` environment variable before running Terraform. Do not commit the service name to source control. You can omit it when PrivateLink is disabled.
 
 ## Security Considerations
 

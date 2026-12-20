@@ -1,7 +1,4 @@
 zillizAccount: 306787409409
-vpce_service_ids:
-  us-west-2: vpce-svc-0dfdaa96b9114453c
-  eu-central-1: vpce-svc-0d5ce1ec4decbc7df
 private_zone_name: byoc-uat.zillizcloud.com
 agent_config:
   server_host: zilliz-byoc-us.byoc-uat.zillizcloud.com
@@ -12,8 +9,6 @@ eks_cluster_oidc_issuer_thumbprint:
 
 Azure:
   private_zone_domain_suffix: byoc.cloud-uat3.zilliz.com
-  zilliz_byoc_privatelink_resource_alias:
-    westus3: azure-westus3-byoc.7dff937a-d522-494c-a3de-b595c2fc429c.westus3.azure.privatelinkservice
   agent_config:
     westus3:
       acr_name: zillizeastus
@@ -25,5 +20,3 @@ GCP:
     repository: gcr.io/zilliz-byoc-uat/cloud-agent
   booter_config:
     repository: gcr.io/zilliz-byoc-uat/gcp-byoc-i-booter
-  private_service_connect:
-    service_attachment_ids: {}

@@ -72,6 +72,13 @@ variable "enable_private_link" {
   default     = true
 }
 
+variable "gcp_psc_service_attachment_id" {
+  description = "Full PSC service attachment ID for the deployment region. Required when enable_private_link is true."
+  type        = string
+  default     = ""
+  nullable    = false
+  sensitive   = true
+}
 
 variable "gcp_vpc_cidr" {
   description = "The CIDR block for the customer VPC, cidr x/16"

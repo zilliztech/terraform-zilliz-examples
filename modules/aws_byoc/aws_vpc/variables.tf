@@ -32,7 +32,8 @@ variable "enable_private_link" {
 }
 
 variable "endpoint_service_name" {
-  description = "Full AWS VPC endpoint service name published by Zilliz Cloud"
+  description = "Full Zilliz Cloud VPC endpoint service name. Required when PrivateLink is enabled."
   type        = string
   default     = ""
+  nullable    = false
 }

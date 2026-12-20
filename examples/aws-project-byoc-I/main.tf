@@ -33,7 +33,7 @@ module "private_link" {
   prefix_name                = local.prefix_name
   dataplane_id               = local.dataplane_id
   region                     = local.region
-  endpoint_service_name      = local.vpce_service_name
+  endpoint_service_name      = data.zillizcloud_byoc_vpc_endpoint_service.this[count.index].endpoint_service
   vpc_id                     = local.vpc_id
   subnet_ids                 = local.private_link_subnet_ids
   security_group_ids         = local.private_link_security_group_ids

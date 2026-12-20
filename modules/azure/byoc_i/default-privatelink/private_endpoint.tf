@@ -39,7 +39,7 @@ resource "azurerm_private_endpoint" "main" {
   private_service_connection {
     name                              = "${var.private_endpoint_name}-connection"
     is_manual_connection              = true
-    private_connection_resource_alias = var.privatelink_resource_alias
+    private_connection_resource_alias = local.zilliz_byoc_privatelink_resource_alias
     subresource_names                 = []
     request_message                   = "Please approve the private endpoint connection request"
   }

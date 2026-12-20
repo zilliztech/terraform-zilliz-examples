@@ -209,7 +209,6 @@ The example automatically creates **4 IAM roles** with specific purposes:
 
 #### Default
 - **When Created**: Automatically created if PrivateLink is enabled in Zilliz Cloud project settings
-- Terraform queries the Zilliz Cloud API for the endpoint service name in the AWS region of the data plane only when PrivateLink is enabled.
 - **Configuration**:
   - Private hosted zone automatically configured (unless `enable_manual_private_link = true`)
   - Uses default subnets: `customer_private_link_subnet_ids` or `customer_private_subnet_ids`

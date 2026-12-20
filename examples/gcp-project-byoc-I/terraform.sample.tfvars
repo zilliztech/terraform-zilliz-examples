@@ -34,8 +34,7 @@ gcp_project_id = "customer-gcp-project"
 # env = "Production"
 # enable_private_link = true
 # gcp_zones = ["us-west1-a", "us-west1-b", "us-west1-c"]
-# Terraform obtains the regional PSC service attachment ID from Zilliz Cloud.
-# To override it, set TF_VAR_gcp_psc_service_attachment_id outside source control.
+# gcp_psc_service_attachment_id = ""
 # enable_private_dns = true
 # gcp_psc_private_dns_domain = "gcp-us-west1.byoc.cloud.zilliz.com."
 # gcp_psc_private_dns_record_names = [

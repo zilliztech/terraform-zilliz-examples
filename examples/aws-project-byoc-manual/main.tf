@@ -18,10 +18,11 @@ module "aws_iam" {
 module "aws_vpc" {
   source = "../../modules/aws_byoc/aws_vpc"
 
-  region                = var.region
-  vpc_cidr              = var.vpc_cidr
-  name                  = var.name
-  enable_private_link   = var.enable_private_link
+  region              = var.region
+  vpc_cidr            = var.vpc_cidr
+  name                = var.name
+  enable_private_link = var.enable_private_link
+
   endpoint_service_name = var.endpoint_service_name
 }
 

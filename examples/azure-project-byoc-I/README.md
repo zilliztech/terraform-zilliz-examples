@@ -8,8 +8,6 @@ The Azure BYOC-I example provides:
 - Managed Identities for authentication
 - Private Endpoint configuration (optional)
 
-When Private Link is enabled in the project settings, Terraform queries the Zilliz Cloud API for the Private Link Service alias in the Azure region of the data plane.
-
 ## Prerequisites
 
 Ensure that you are the owner of a BYOC-I organization.

@@ -236,7 +236,7 @@ To enable VPC PrivateLink, set `enable_private_link = true`:
 }
 ```
 
-When enabled, Terraform queries the Zilliz Cloud API for the endpoint service name in the selected AWS region and creates the VPC endpoint. With PrivateLink disabled, Terraform skips this lookup.
+This will create a VPC endpoint for secure, private connectivity to Zilliz Cloud services.
 
 ## High Availability
 

@@ -11,12 +11,7 @@ variable "region" {
 variable "endpoint_service_name" {
   description = "Full AWS VPC endpoint service name published by Zilliz Cloud"
   type        = string
-  nullable    = false
-
-  validation {
-    condition     = trimspace(var.endpoint_service_name) != ""
-    error_message = "endpoint_service_name must not be empty."
-  }
+  default     = ""
 }
 
 variable "dataplane_id" {

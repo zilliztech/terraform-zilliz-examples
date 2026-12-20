@@ -12,7 +12,7 @@ resource "aws_vpc_endpoint" "byoc_endpoint" {
 
   lifecycle {
     precondition {
-      condition     = trimspace(var.endpoint_service_name) != ""
+      condition     = try(trimspace(var.endpoint_service_name), "") != ""
       error_message = "Provide endpoint_service_name when PrivateLink is enabled."
     }
   }

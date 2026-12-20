@@ -77,7 +77,6 @@ This example uses the following Terraform modules:
 | `customer_cross-account_service_account_name` | Cross-account SA name | `string` | `""` (auto-generated) |
 | `customer_gke_node_service_account_name` | GKE node SA name | `string` | `""` (auto-generated) |
 | `enable_private_link` | Enable Private Service Connect | `bool` | `true` |
-| `gcp_psc_service_attachment_id` | Full PSC service attachment ID, required when [Private Service Connect](#private-service-connect) is enabled | `string` | `""` |
 
 ## Deployment Steps
 
@@ -108,8 +107,6 @@ Edit `terraform.tfvars.json`:
   "customer_primary_subnet_cidr": "10.0.1.0/24"
 }
 ```
-
-Private Service Connect is enabled by default. [Supply the service attachment ID](#private-service-connect) before running Terraform or set `enable_private_link` to `false`.
 
 ### Step 3: Configure Provider
 
@@ -227,11 +224,12 @@ The example creates multiple subnet types:
 
 Private Service Connect provides secure, private connectivity to Zilliz Cloud services without traversing the public internet.
 
-This manual example does not require Zilliz Cloud credentials in Terraform. Obtain the full service attachment ID from your administrator or call the Zilliz Cloud control API with `GET /v2/byoc/vpc-endpoint-service?cloudId=gcp&region=<gcp_region>` for your GCP region.
-
-Pass the returned `data.endpointService` through the `TF_VAR_gcp_psc_service_attachment_id` environment variable before running Terraform. Do not commit the service attachment ID to source control. You can omit it when Private Service Connect is disabled.
-
-For an existing deployment, compare the attachment ID with the current forwarding rule target before applying. Supply the current target if you need to keep the existing connection.
+To enable:
+```json
+{
+  "enable_private_link": true
+}
+```
 
 The endpoint IP will be available in the outputs under `"5.VPC Settings"."6.Private Service Connect"`.
 

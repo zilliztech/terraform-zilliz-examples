@@ -23,3 +23,5 @@ GCP:
     repository: gcr.io/zilliz-byoc-prod/cloud-agent
   booter_config:
     repository: gcr.io/zilliz-byoc-prod/gcp-byoc-i-booter
+  private_service_connect:
+    service_attachment_ids: {}

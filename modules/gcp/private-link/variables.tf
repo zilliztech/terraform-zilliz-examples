@@ -28,3 +28,13 @@ variable "prefix_name" {
   nullable    = false
 }
 
+variable "service_attachment_id" {
+  description = "Full Zilliz Cloud PSC service attachment ID for this region."
+  type        = string
+  nullable    = false
+
+  validation {
+    condition     = trimspace(var.service_attachment_id) != ""
+    error_message = "Provide a non-empty service_attachment_id. In the manual example, set gcp_psc_service_attachment_id or disable Private Service Connect."
+  }
+}

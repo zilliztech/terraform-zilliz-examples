@@ -25,5 +25,5 @@ resource "google_compute_forwarding_rule" "byoc_endpoint" {
     ip_address              = google_compute_address.psc_ip.id
     allow_psc_global_access = false
 
-    target                  = local.config.service_attachment_ids[var.gcp_region]
+    target                  = trimspace(var.service_attachment_id)
 }

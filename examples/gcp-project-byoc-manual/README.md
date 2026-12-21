@@ -76,7 +76,8 @@ This example uses the following Terraform modules:
 | `customer_storage_service_account_name` | Storage SA name | `string` | `""` (auto-generated) |
 | `customer_cross-account_service_account_name` | Cross-account SA name | `string` | `""` (auto-generated) |
 | `customer_gke_node_service_account_name` | GKE node SA name | `string` | `""` (auto-generated) |
-| `enable_private_link` | Enable Private Service Connect | `bool` | `true` |
+| `enable_private_link` | Keep an existing PSC endpoint or create one if an attachment ID is supplied | `bool` | `null` |
+| `gcp_psc_service_attachment_id` | Regional service attachment ID for a new PSC endpoint | `string` | `""` |
 
 ## Deployment Steps
 
@@ -101,7 +102,6 @@ Edit `terraform.tfvars.json`:
   "gcp_region": "us-west1",
   "gcp_vpc_cidr": "10.0.0.0/16",
   "zilliz_service_account": "zilliz-service-account@zilliz-project.iam.gserviceaccount.com",
-  "enable_private_link": true,
   "customer_vpc_name": "zilliz-byoc-vpc",
   "customer_primary_subnet_name": "primary-subnet",
   "customer_primary_subnet_cidr": "10.0.1.0/24"
@@ -224,12 +224,9 @@ The example creates multiple subnet types:
 
 Private Service Connect provides secure, private connectivity to Zilliz Cloud services without traversing the public internet.
 
-To enable:
-```json
-{
-  "enable_private_link": true
-}
-```
+To create an endpoint, set `TF_VAR_gcp_psc_service_attachment_id` to the regional attachment ID outside source control.
+
+Without an ID, Terraform lists the region's forwarding rules and reuses the target of `<customer_vpc_name>-byoc-endpoint` if present. Otherwise, it skips PSC unless you explicitly set `enable_private_link = true`, which requires a target. Setting it to `false` skips the lookup and removes any managed endpoint.
 
 The endpoint IP will be available in the outputs under `"5.VPC Settings"."6.Private Service Connect"`.
 

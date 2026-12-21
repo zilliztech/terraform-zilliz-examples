@@ -23,6 +23,7 @@ module "aws_vpc" {
   name                = var.name
   enable_private_link = var.enable_private_link
 
+  endpoint_service_name = var.endpoint_service_name
 }
 
 output "vpc_id" {

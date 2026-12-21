@@ -43,6 +43,11 @@ jobs:
               cd -
             fi
           done
+      - name: Test Azure Private Link DNS
+        working-directory: modules/azure/byoc_i/default-privatelink
+        run: |
+          terraform init -backend=false
+          terraform test
   aws-nvme-bootstrap:
     runs-on: ubuntu-latest
     steps:

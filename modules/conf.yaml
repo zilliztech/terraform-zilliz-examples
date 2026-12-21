@@ -12,7 +12,7 @@ eks_cluster_oidc_issuer_thumbprint:
   ap-southeast-7: 06b25927c42a721631c1efd9431e648fa62e1e39
 
 Azure:
-  private_zone_domain_suffix: byoc.zillizcloud.com
+  private_zone_domain_suffix: byoc.cloud.zilliz.com
   agent_config:
     southeastasia:
       acr_name: zillizsoutheastasia-cgfbbjgsd6h7abf6

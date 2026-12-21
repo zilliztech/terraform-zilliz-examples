@@ -67,13 +67,13 @@ variable "zilliz_service_account" {
 }
 
 variable "enable_private_link" {
-  description = "Whether to enable private link"
+  description = "Enable PSC. By default, keep an existing endpoint or create one when an attachment ID is supplied."
   type        = bool
-  default     = true
+  default     = null
 }
 
 variable "gcp_psc_service_attachment_id" {
-  description = "Full PSC service attachment ID for the deployment region. Required when enable_private_link is true."
+  description = "Full regional PSC service attachment ID. Required to create a new endpoint."
   type        = string
   default     = ""
   nullable    = false
